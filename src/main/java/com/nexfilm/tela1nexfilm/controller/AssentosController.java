@@ -1,26 +1,28 @@
 package com.nexfilm.tela1nexfilm.controller;
 
-import com.nexfilm.tela1nexfilm.entities.NexFilmTela1;
-import com.nexfilm.tela1nexfilm.repositories.NexFilmRepository;
+import com.nexfilm.tela1nexfilm.entities.Assentos;
+import com.nexfilm.tela1nexfilm.entities.Filme;
+import com.nexfilm.tela1nexfilm.repositories.AssentosRepository;
+import com.nexfilm.tela1nexfilm.repositories.FilmeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/nexfilm")
-public class NexFilmController {
+@RequestMapping("api/assentos")
+public class AssentosController {
 
     @Autowired
-    private NexFilmRepository repository;
+    private AssentosRepository repository;
 
     @GetMapping
-    public List<NexFilmTela1> mostrar() {
+    public List<Assentos> mostrar() {
         return repository.findAll();
     }
 
     @PostMapping
-    public NexFilmTela1 criar(@RequestBody NexFilmTela1 nexfilm) {
+    public Assentos criar(@RequestBody Assentos nexfilm) {
         return repository.save(nexfilm);
     }
 
@@ -30,3 +32,4 @@ public class NexFilmController {
         return "Deletado com sucesso!";
     }
 }
+
